@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - Baby Porridge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">Baby<span>Porridge</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="recipes.html">Recipes</a></li>
+                <li><a href="about.html">About</a></li>
+                <button id="langToggle" class="lang-btn">اردو</button>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="add-product">
+        <h2>Add New Product</h2>
+        <form id="productForm">
+            <div class="form-group">
+                <label for="productName">Product Name</label>
+                <input type="text" id="productName" placeholder="Enter product name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="productDescription">Description</label>
+                <textarea id="productDescription" rows="3" placeholder="Write short description" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="productImage">Image URL</label>
+                <input type="text" id="productImage" placeholder="Enter image URL (e.g. images/porridge16.jpg)" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="productPrice">Price</label>
+                <input type="number" id="productPrice" placeholder="Enter price in PKR" required>
+            </div>
+            
+            <button type="submit" class="btn">Add Product</button>
+        </form>
+        
+        <p id="message" class="message"></p>
+    </section>
+    
+    <footer>
+        <p>© 2025 Baby Porridge. All Rights Reserved.</p>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script defer src="lang.js"></script>
+</body>
+
+</html>

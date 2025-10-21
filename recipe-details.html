@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Details - Baby Porridge</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+    <script defer src="lang.js"></script>
+</head>
+
+<body>
+    
+    <header class="navbar">
+        <div class="logo">Baby<span>Porridge</span></div>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="recipes.html">Recipes</a>
+            <a href="about.html">About</a>
+            <a href="add-product.html">Add Product</a>
+            <a href="cart.html" id="viewCart">🛒 Cart</a>
+            <button id="langToggle" class="lang-btn">اردو</button>
+        </nav>
+    </header>
+    
+    <section class="recipe-details fade-in">
+        <h1 id="recipeTitle">Recipe Name</h1>
+        <img id="recipeImage" src="" alt="Recipe Image">
+        <div id="recipeContent"></div>
+    </section>
+    
+    <footer>
+        <p>© 2025 Baby Porridge. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        const recipes = {
+            "banana-oats": {
+                title: "Banana Oats Porridge",
+                img: "https://i.imgur.com/C4q7zG1.jpg",
+                details: `
+          <h2>Ingredients</h2>
+          <ul>
+            <li>2 tbsp oats</li>
+            <li>1 ripe banana</li>
+            <li>1 cup milk or water</li>
+            <li>1/2 tsp ghee (optional)</li>
+          </ul>
+          <h2>Instructions</h2>
+          <ol>
+            <li>Boil oats in milk or water until soft.</li>
+            <li>Mash banana and mix into the oats.</li>
+            <li>Cook for another 2 minutes.</li>
+            <li>Serve warm. Great for 6+ month babies.</li>
+          </ol>
+        `
+            },
+            "apple-rice": {
+                title: "Apple Rice Porridge",
+                img: "https://i.imgur.com/fq2Ho3L.jpg",
+                details: `
+          <h2>Ingredients</h2>
+          <ul>
+            <li>2 tbsp rice</li>
+            <li>1 apple (grated)</li>
+            <li>1 cup water</li>
+          </ul>
+          <h2>Instructions</h2>
+          <ol>
+            <li>Cook rice in water until soft.</li>
+            <li>Add grated apple and simmer 3–5 mins.</li>
+            <li>Blend if needed and serve warm.</li>
+          </ol>
+        `
+            },
+            "carrot-moong": {
+                title: "Carrot Moong Dal Porridge",
+                img: "https://i.imgur.com/dffp3pw.jpg",
+                details: `
+          <h2>Ingredients</h2>
+          <ul>
+            <li>2 tbsp moong dal</li>
+            <li>1 small carrot (chopped)</li>
+            <li>1 cup water</li>
+          </ul>
+          <h2>Instructions</h2>
+          <ol>
+            <li>Boil dal and carrot until tender.</li>
+            <li>Blend into smooth puree.</li>
+            <li>Add a drop of ghee before serving.</li>
+          </ol>
+        `
+            }
+        };
+        
+        const params = new URLSearchParams(window.location.search);
+        const recipeKey = params.get("recipe");
+        
+        if (recipes[recipeKey]) {
+            document.getElementById("recipeTitle").innerText = recipes[recipeKey].title;
+            document.getElementById("recipeImage").src = recipes[recipeKey].img;
+            document.getElementById("recipeContent").innerHTML = recipes[recipeKey].details;
+        } else {
+            document.querySelector(".recipe-details").innerHTML = "<p>Recipe not found!</p>";
+        }
+    </script>
+</body>
+
+</html>
